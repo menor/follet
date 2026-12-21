@@ -14,6 +14,7 @@ const realFile = path.join(SANDBOX, "ok.txt");
 const leak = path.join(SANDBOX, "leak.txt");
 
 beforeAll(async () => {
+  await mkdir(SANDBOX, { recursive: true }); // gitignored, so absent on a fresh clone
   await writeFile(realFile, "inside the sandbox");
   await symlink("/etc/passwd", leak); // a link pointing OUT of the sandbox
 });
